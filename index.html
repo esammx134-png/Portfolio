@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esam Haroun | Portfolio</title>
+    <!-- استدعاء أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    <!-- استدعاء خطوط جوجل للغة العربية (Cairo) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* إعدادات عامة ومتغيرات الألوان */
+        :root {
+            --accent-color: #A77F2F; /* اللون الذهبي المسود */
+            --bg-color: #030303;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            scroll-behavior: smooth; 
+        }
+        
+        body { 
+            background-color: var(--bg-color); 
+            color: #fff; 
+            overflow-x: hidden; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        /* تغيير الخط عند تحويل الموقع للعربية */
+        body.rtl {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        /* نظام إخفاء وإظهار اللغات */
+        .lang-ar { display: none !important; }
+        body.rtl .lang-ar { display: block !important; }
+        body.rtl a.lang-ar, body.rtl span.lang-ar { display: inline-block !important; }
+        body.rtl .lang-en { display: none !important; }
+
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent-color); }
+        
+        /* تأثيرات الإضاءة في الخلفية */
+        .bg-glow-1 { 
+            position: fixed; 
+            top: -100px; 
+            left: -100px; 
+            width: 500px; 
+            height: 500px; 
+            background: rgba(167, 127, 47, 0.1); 
+            border-radius: 50%; 
+            filter: blur(100px); 
+            z-index: -1; 
+            animation: pulse 8s infinite alternate;
+        }
+        
+        .bg-glow-2 { 
+            position: fixed; 
+            bottom: -100px; 
+            right: -100px; 
+            width: 400px; 
+            height: 400px; 
+            background: rgba(139, 111, 47, 0.1); 
+            border-radius: 50%; 
+            filter: blur(100px); 
+            z-index: -1; 
+            animation: pulse 6s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.7; }
+            100% { transform: scale(1.2); opacity: 0.9; }
+        }
+
+        /* شريط التنقل (Navbar) */
+        nav { 
+            position: fixed; 
+            top: 0; 
+            width: 100%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 20px 8%; 
+            background: rgba(3, 3, 3, 0.8); 
+            backdrop-filter: blur(20px); 
+            z-index: 100; 
+            border-bottom: 1px solid var(--glass-border); 
+        }
+        
+        .logo { 
+            font-size: 26px; 
+            font-weight: 800; 
+            color: #fff; 
+            text-decoration: none; 
+            letter-spacing: 1px; 
+        }
+        
+        .logo span { color: var(--accent-color); }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+        }
+
+        nav ul { display: flex; list-style: none; }
+        
+        nav ul li a { 
+            color: #ccc; 
+            text-decoration: none; 
+            margin-inline-start: 25px; 
+            font-size: 16px; 
+            font-weight: 600;
+            transition: 0.3s; 
+            position: relative;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--accent-color);
+            bottom: -5px;
+            left: 0;
+            right: 0;
+            transition: 0.3s;
+        }
+
+        body.rtl nav ul li a::after { right: 0; left: auto; }
+
+        nav ul li a:hover { color: #fff; }
+        nav ul li a:hover::after { width: 100%; }
+
+        /* زر تبديل اللغة */
+        .lang-switch {
+            background: transparent;
+            color: var(--accent-color);
+            border: 1px solid var(--accent-color);
+            padding: 6px 15px;
+            border-radius: 20px;
+            margin-inline-start: 35px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lang-switch:hover {
+            background: var(--accent-color);
+            color: #000;
+        }
+
+        /* الإعدادات الأساسية للأقسام */
+        section { 
+            min-height: 100vh; 
+            padding: 120px 8% 50px; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+        }
+        
+        /* القسم الرئيسي (Hero) */
+        #home { 
+            flex-direction: row; 
+            align-items: center; 
+            justify-content: space-between; 
+        }
+        
+        .home-text { max-width: 55%; }
+        
+        .home-text h3 { 
+            font-size: 22px; 
+            color: var(--accent-color); 
+            margin-bottom: 10px; 
+            font-weight: 600; 
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .home-text h1 { 
+            font-size: 60px; 
+            margin-bottom: 15px; 
+            line-height: 1.1;
+        }
+        
+        body.rtl .home-text h1 { font-size: 55px; }
+
+        .home-text p { 
+            color: #aaa; 
+            line-height: 1.8; 
+            margin-bottom: 35px; 
+            font-size: 17px; 
+        }
+        
+        .btn { 
+            padding: 14px 35px; 
+            background: transparent; 
+            color: var(--accent-color); 
+            text-decoration: none; 
+            border-radius: 30px; 
+            border: 2px solid var(--accent-color);
+            font-weight: bold; 
+            transition: 0.4s; 
+            display: inline-block; 
+            box-shadow: 0 0 15px rgba(167, 127, 47, 0.1);
+        }
+        
+        .btn:hover { 
+            background: var(--accent-color); 
+            color: #000; 
+            box-shadow: 0 0 25px rgba(167, 127, 47, 0.6); 
+            transform: translateY(-3px);
+        }
+        
+        /* حركة الصورة الشخصية */
+        .home-img img { 
+            width: 380px; 
+            height: 380px; 
+            border-radius: 50%; 
+            object-fit: cover; 
+            border: 3px solid rgba(167, 127, 47, 0.3); 
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.9), 0 0 20px rgba(167, 127, 47, 0.2); 
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* العناوين للأقسام */
+        .section-title { 
+            font-size: 45px; 
+            margin-bottom: 50px; 
+            text-align: center; 
+            position: relative;
+        }
+
+        .section-title span { color: var(--accent-color); }
+
+        /* تصميم الصناديق الزجاجية */
+        .glass-card { 
+            background: var(--glass-bg); 
+            border: 1px solid var(--glass-border); 
+            border-radius: 20px; 
+            padding: 40px; 
+            backdrop-filter: blur(15px); 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5); 
+            transition: 0.4s; 
+        }
+        
+        .glass-card:hover { 
+            transform: translateY(-5px); 
+            background: rgba(255, 255, 255, 0.05); 
+            border-color: rgba(167, 127, 47, 0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.7), 0 0 15px rgba(167, 127, 47, 0.1);
+        }
+
+        /* قسم من أنا (About) */
+        .about-text { 
+            font-size: 18px; 
+            color: #ccc; 
+            line-height: 1.8; 
+            text-align: justify;
+        }
+
+        .about-text strong {
+            color: var(--accent-color);
+        }
+        
+        .experience-highlight {
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(167, 127, 47, 0.05);
+            border-right: 4px solid var(--accent-color);
+            border-radius: 10px;
+        }
+
+        body.ltr .experience-highlight {
+            border-right: none;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        /* قسم المهارات (Skills) الجديد */
+        .skills-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .skill-tag {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(167, 127, 47, 0.4);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 500;
+            color: #fff;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-tag i { color: var(--accent-color); }
+        .skill-tag:hover {
+            background: var(--accent-color);
+            color: #000;
+            transform: translateY(-3px);
+        }
+        .skill-tag:hover i { color: #000; }
+
+        /* قسم الخدمات (Services) */
+        .services-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 30px; 
+        }
+        
+        .service-card { text-align: center; }
+        
+        .service-card i { 
+            font-size: 40px; 
+            margin-bottom: 25px; 
+            color: var(--accent-color); 
+        }
+        
+        .service-card h4 { 
+            font-size: 20px; 
+            margin-bottom: 15px; 
+        }
+        
+        .service-card p { 
+            color: #999; 
+            font-size: 15px; 
+            line-height: 1.7; 
+        }
+
+        /* قسم التواصل (Contact) */
+        .contact-container { 
+            display: flex; 
+            flex-direction: column;
+            align-items: center; 
+            text-align: center;
+            gap: 30px; 
+        }
+
+        .email-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(167, 127, 47, 0.05);
+            padding: 15px 30px;
+            border-radius: 30px;
+            border: 1px solid rgba(167, 127, 47, 0.2);
+            transition: 0.3s;
+            direction: ltr;
+        }
+
+        .email-box:hover { background: rgba(167, 127, 47, 0.1); }
+        .email-box i { color: var(--accent-color); font-size: 24px; }
+        .email-box a { color: #fff; text-decoration: none; font-size: 18px; font-weight: 500; }
+        
+        .social-links { display: flex; gap: 25px; margin-top: 10px; }
+        .social-links a { 
+            width: 65px; height: 65px; display: flex; align-items: center; justify-content: center; 
+            border-radius: 50%; background: rgba(255,255,255,0.03); color: #fff; font-size: 26px; 
+            text-decoration: none; border: 1px solid var(--glass-border); transition: 0.4s; 
+        }
+        .social-links a:hover { 
+            background: var(--accent-color); color: #000; transform: scale(1.1) rotate(5deg); 
+            border-color: var(--accent-color); box-shadow: 0 0 20px rgba(167, 127, 47, 0.5);
+        }
+        
+        /* توافق الشاشات */
+        @media (max-width: 900px) {
+            #home { flex-direction: column-reverse; text-align: center; }
+            .home-text { max-width: 100%; margin-top: 50px; }
+            .home-text p { margin: 0 auto 35px; }
+            nav ul { display: none; } 
+            .lang-switch { margin-inline-start: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+
+    <nav>
+        <a href="#" class="logo">
+            <span class="lang-en">Esam <span>Haroun</span></span>
+            <span class="lang-ar">عصام <span>هارون</span></span>
+        </a>
+        <div class="nav-right">
+            <ul>
+                <li><a href="#home"><span class="lang-en">Home</span><span class="lang-ar">الرئيسية</span></a></li>
+                <li><a href="#about"><span class="lang-en">About</span><span class="lang-ar">من أنا</span></a></li>
+                <li><a href="#skills"><span class="lang-en">Skills</span><span class="lang-ar">مهاراتي</span></a></li>
+                <li><a href="#services"><span class="lang-en">Services</span><span class="lang-ar">الخدمات</span></a></li>
+                <li><a href="#contact"><span class="lang-en">Contact</span><span class="lang-ar">تواصل</span></a></li>
+            </ul>
+            <button id="langToggle" class="lang-switch">
+                <i class="fa-solid fa-globe"></i>
+                <span class="lang-en">عربي</span>
+                <span class="lang-ar">English</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- القسم الرئيسي -->
+    <section id="home">
+        <div class="home-text">
+            <h3 class="lang-en">Creator, Developer & Founder</h3>
+            <h3 class="lang-ar">مبدع، مطور، ومؤسس</h3>
+            
+            <h1 class="lang-en">Esam Haroun</h1>
+            <h1 class="lang-ar">عصام هارون</h1>
+            
+            <p class="lang-en">Welcome to my digital space. I am a multi-talented individual, blending art with technology. As the founder of <strong>The Future</strong> company, I create impactful digital experiences while pursuing my passions in programming, arts, and AI.</p>
+            <p class="lang-ar">مرحباً بك في مساحتي الرقمية. أنا شخص متعدد المواهب، أدمج الفن بالتكنولوجيا. بصفتي مؤسس شركة <strong>The Future</strong>، أقوم بصناعة تجارب رقمية مؤثرة جنباً إلى جنب مع شغفي بالبرمجة، الفنون، والذكاء الاصطناعي.</p>
+            
+            <a href="#about" class="btn">
+                <span class="lang-en">Discover My World</span>
+                <span class="lang-ar">اكتشف عالمي</span>
+            </a>
+        </div>
+        <div class="home-img">
+            <img src="images/Screenshot 2026-07-07 154037.png" alt="Esam Haroun">
+        </div>
+    </section>
+
+    <!-- قسم من أنا -->
+    <section id="about">
+        <h2 class="section-title lang-en">About <span>Me</span></h2>
+        <h2 class="section-title lang-ar">من <span>أنا</span></h2>
+        
+        <div class="glass-card">
+            <div class="about-text">
+                <p class="lang-en">I am not just an entrepreneur; I am an artist at heart. Beyond leading <strong>The Future</strong>, I express my creativity through <strong>singing, writing, drawing, and acting</strong>. I believe that true innovation happens when artistic vision meets technical expertise.</p>
+                <p class="lang-ar">أنا لست مجرد رائد أعمال، بل فنان بشغفي. بعيداً عن إدارتي لشركة <strong>The Future</strong>، أعبر عن إبداعي من خلال <strong>الغناء، الكتابة، الرسم، والتمثيل</strong>. أؤمن بأن الابتكار الحقيقي يحدث عندما تلتقي الرؤية الفنية بالخبرة التقنية.</p>
+                <br>
+                <p class="lang-en">My technical journey is deeply rooted in both coding and design. From crafting responsive websites to utilizing advanced AI tools, I am constantly learning and building. I also hold strong foundational skills in visual programming platforms.</p>
+                <p class="lang-ar">رحلتي التقنية متجذرة بعمق في البرمجة والتصميم. من برمجة المواقع المتجاوبة إلى استخدام أدوات الذكاء الاصطناعي المتقدمة، أنا دائم التعلم والبناء. كما أمتلك مهارات تأسيسية قوية في منصات البرمجة المرئية.</p>
+                
+                <div class="experience-highlight">
+                    <p class="lang-en"><i class="fa-solid fa-briefcase" style="color: var(--accent-color); margin-right: 10px;"></i> <strong>Professional Highlights:</strong> I am proud to have collaborated with notable figures and organizations, including <strong>Engineer Mais Al-Khalil</strong> and the <strong>Zaha Cultural Center</strong>, delivering exceptional and creative projects.</p>
+                    <p class="lang-ar"><i class="fa-solid fa-briefcase" style="color: var(--accent-color); margin-left: 10px;"></i> <strong>محطات مهنية:</strong> أفتخر بتعاوني المهني مع شخصيات ومؤسسات بارزة، من ضمنها <strong>المهندسة ميس الخليل</strong> و <strong>مركز زها الثقافي</strong>، حيث عملنا على تقديم مشاريع إبداعية واستثنائية.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المهارات (جديد) -->
+    <section id="skills">
+        <h2 class="section-title lang-en">My <span>Skills</span></h2>
+        <h2 class="section-title lang-ar">مهاراتي <span>ومواهبي</span></h2>
+
+        <div class="glass-card">
+            <h3 class="lang-en" style="text-align: center; margin-bottom: 20px; font-weight: 400; color: #ccc;">Technical & Artistic Arsenal</h3>
+            <h3 class="lang-ar" style="text-align: center; margin-bottom: 20px; font-weight: 400; color: #ccc;">ترسانتي التقنية والفنية</h3>
+            
+            <div class="skills-wrapper">
+                <!-- المهارات التقنية -->
+                <div class="skill-tag"><i class="fa-brands fa-css3-alt"></i> CSS</div>
+                <div class="skill-tag"><i class="fa-brands fa-js"></i> JavaScript</div>
+                <div class="skill-tag"><i class="fa-solid fa-server"></i> Back-End Languages</div>
+                <div class="skill-tag"><i class="fa-solid fa-robot"></i> AI & Gamma</div>
+                <div class="skill-tag"><i class="fa-solid fa-gamepad"></i> Scratch</div>
+                <div class="skill-tag"><i class="fa-solid fa-cubes"></i> Pictoblox</div>
+                <!-- مهارات التصميم -->
+                <div class="skill-tag"><i class="fa-solid fa-pen-nib"></i> Logo Design</div>
+                <div class="skill-tag"><i class="fa-solid fa-desktop"></i> Presentations</div>
+                <!-- المواهب الفنية -->
+                <div class="skill-tag"><i class="fa-solid fa-palette"></i> Drawing (الرسم)</div>
+                <div class="skill-tag"><i class="fa-solid fa-microphone-lines"></i> Singing (الغناء)</div>
+                <div class="skill-tag"><i class="fa-solid fa-feather-pointed"></i> Writing (الكتابة)</div>
+                <div class="skill-tag"><i class="fa-solid fa-masks-theater"></i> Acting (التمثيل)</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الخدمات -->
+    <section id="services">
+        <h2 class="section-title lang-en">Company <span>Services</span></h2>
+        <h2 class="section-title lang-ar">خدمات <span>شركتي</span></h2>
+        
+        <div class="services-grid">
+            <div class="glass-card service-card">
+                <i class="fa-solid fa-laptop-code"></i>
+                <h4 class="lang-en">Web Development</h4>
+                <h4 class="lang-ar">تطوير الويب</h4>
+                <p class="lang-en">Building modern, functional, and aesthetically pleasing websites.</p>
+                <p class="lang-ar">بناء مواقع ويب حديثة، عملية، وذات مظهر جمالي فخم.</p>
+            </div>
+            <div class="glass-card service-card">
+                <i class="fa-solid fa-swatchbook"></i>
+                <h4 class="lang-en">Branding & Logos</h4>
+                <h4 class="lang-ar">العلامات التجارية والشعارات</h4>
+                <p class="lang-en">Designing memorable logos and complete brand identities.</p>
+                <p class="lang-ar">تصميم شعارات لا تُنسى وهويات بصرية متكاملة للشركات.</p>
+            </div>
+            <div class="glass-card service-card">
+                <i class="fa-solid fa-file-powerpoint"></i>
+                <h4 class="lang-en">Presentations</h4>
+                <h4 class="lang-ar">العروض التقديمية</h4>
+                <p class="lang-en">Creating professional, eye-catching slides and pitch decks.</p>
+                <p class="lang-ar">إنشاء شرائح وعروض تقديمية احترافية تلفت الانتباه.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التواصل -->
+    <section id="contact">
+        <h2 class="section-title lang-en">Let's <span>Talk</span></h2>
+        <h2 class="section-title lang-ar">لنتحدث <span>الآن</span></h2>
+        
+        <div class="glass-card contact-container">
+            <p class="lang-en" style="color: #bbb; font-size: 18px; max-width: 600px;">
+                Whether you want to discuss a tech project, an artistic collaboration, or learn more about <strong>The Future</strong>, I'd love to hear from you.
+            </p>
+            <p class="lang-ar" style="color: #bbb; font-size: 18px; max-width: 600px;">
+                سواء كنت ترغب في مناقشة مشروع تقني، أو تعاون فني، أو معرفة المزيد عن <strong>The Future</strong>، يسعدني جداً تواصلك معي.
+            </p>
+            
+            <div class="email-box">
+                <i class="fa-solid fa-envelope"></i>
+                <a href="mailto:esammx134@gmail.com">esammx134@gmail.com</a>
+            </div>
+
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/esam-haroun-3a0ba1376/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://www.instagram.com/esam_579/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const langToggle = document.getElementById('langToggle');
+        
+        langToggle.addEventListener('click', () => {
+            document.body.classList.toggle('rtl');
+            
+            if (document.body.classList.contains('rtl')) {
+                document.documentElement.setAttribute('dir', 'rtl');
+                document.documentElement.setAttribute('lang', 'ar');
+            } else {
+                document.documentElement.setAttribute('dir', 'ltr');
+                document.documentElement.setAttribute('lang', 'en');
+            }
+        });
+    </script>
+</body>
+</html>
